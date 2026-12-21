@@ -91,6 +91,8 @@ h1 span { color: var(--info); }
 .field label { display: block; margin-bottom: 7px; color: var(--ink); font-size: 0.9rem; font-weight: 700; }
 .field input { width: 100%; min-height: 48px; padding: 10px 11px; border: 1px solid #8b98a8; border-radius: 8px; background: white; color: var(--ink); }
 .field input:hover { border-color: var(--ink); }
+.field input[aria-invalid="true"] { border: 2px solid var(--review); }
+.field-error { margin: 6px 0 0; color: var(--review); font-size: 0.85rem; font-weight: 700; }
 .primary-button { width: 100%; min-height: 50px; margin-top: 18px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; border: 0; border-radius: 8px; background: var(--ink); color: white; font-weight: 700; transition: background-color 180ms ease; }
 .primary-button:hover { background: #243b63; }
 .primary-button svg { width: 20px; height: 20px; }
@@ -98,10 +100,11 @@ h1 span { color: var(--info); }
 .noscript-note { padding: 12px; background: var(--review-bg); color: var(--review); border-radius: 8px; }
 .form-error { margin-top: 16px; padding: 12px 14px; border: 2px solid var(--review); border-radius: 8px; background: var(--review-bg); color: var(--review); }
 .form-error p { margin: 0 0 6px; font-weight: 700; }
+.form-error a { min-height: 44px; display: inline-flex; align-items: center; color: currentColor; font-weight: 700; }
 .form-error ul { margin: 0; padding-left: 20px; }
 .rule-result { margin-top: 20px; padding: 18px; border: 1px solid currentColor; border-radius: 10px; animation: result-in 180ms ease-out; }
 .rule-result[data-period="paid"] { background: var(--review-bg); color: var(--review); }
-.rule-result[data-period="normally-free"] { background: var(--free-bg); color: var(--free); }
+.rule-result[data-period="off-charge"] { background: var(--free-bg); color: var(--free); }
 .rule-result[data-period="exception-review"] { background: var(--info-bg); color: var(--info); }
 .rule-result h3 { margin: 0 0 8px; color: currentColor; font-size: 1.1rem; }
 .rule-result p { margin: 0 0 10px; color: var(--body); font-size: 0.95rem; }

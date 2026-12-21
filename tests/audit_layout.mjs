@@ -143,15 +143,39 @@ try {
   const failurePage = await failureContext.newPage();
   await failurePage.route("**/data/holidays.json", (route) => route.fulfill({ status: 503, body: "unavailable" }));
   await failurePage.goto(baseURL, { waitUntil: "networkidle" });
+  await failurePage.getByLabel("Date d’arrivée").fill("2027-08-06");
+  await failurePage.getByLabel("Heure d’arrivée").fill("10:00");
+  await failurePage.getByRole("button", { name: "Vérifier les règles" }).click();
   report.states.holidayFailure = await failurePage.evaluate(() => ({
     errorVisible: !document.querySelector("#form-error").hidden,
     errorText: document.querySelector("#form-error").textContent.trim(),
     submitDisabled: document.querySelector("#rule-form button").disabled,
     busy: document.querySelector("#rule-form button").getAttribute("aria-busy"),
+    resultHidden: document.querySelector("#rule-result").hidden,
+    resultPeriod: document.querySelector("#rule-result").dataset.period,
+    resultText: document.querySelector("#rule-result").textContent.trim(),
   }));
-  if (!report.states.holidayFailure.errorVisible || !report.states.holidayFailure.submitDisabled || report.states.holidayFailure.busy !== null) {
-    recordFailure(`holiday failure state is not actionable: ${JSON.stringify(report.states.holidayFailure)}`);
+  const holidayFailure = report.states.holidayFailure;
+  if (!holidayFailure.errorVisible || !holidayFailure.errorText.includes("calendrier") || holidayFailure.submitDisabled || holidayFailure.busy !== null || holidayFailure.resultHidden || holidayFailure.resultPeriod !== "exception-review" || !holidayFailure.resultText.includes("Calendrier des jours fériés non vérifié") || !holidayFailure.resultText.includes("2027") || !holidayFailure.resultText.includes("août") || holidayFailure.resultText.includes("exceptions indépendantes du calendrier s’appliquent également : dimanche") || !holidayFailure.resultText.includes("panneaux")) {
+    recordFailure(`holiday failure state does not offer a prudent exception review: ${JSON.stringify(holidayFailure)}`);
   }
+  const axe = await new AxeBuilder({ page: failurePage }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  report.states.holidayFailure.axe = axe.violations.map((violation) => ({ id: violation.id, impact: violation.impact, nodes: violation.nodes.length, help: violation.help }));
+  if (report.states.holidayFailure.axe.length) recordFailure(`holiday failure result state has axe violations: ${JSON.stringify(report.states.holidayFailure.axe)}`);
+  await failurePage.getByLabel("Heure d’arrivée").fill("11:00");
+  report.states.holidayFailure.afterInput = await failurePage.evaluate(() => ({
+    errorVisible: !document.querySelector("#form-error").hidden,
+    errorText: document.querySelector("#form-error").textContent.trim(),
+    resultHidden: document.querySelector("#rule-result").hidden,
+  }));
+  if (!report.states.holidayFailure.afterInput.errorVisible || !report.states.holidayFailure.afterInput.errorText.includes("calendrier") || !report.states.holidayFailure.afterInput.resultHidden) {
+    recordFailure(`calendar warning is not persistent and stale result is not cleared: ${JSON.stringify(report.states.holidayFailure.afterInput)}`);
+  }
+  await failurePage.getByLabel("Date d’arrivée").fill("");
+  await failurePage.getByRole("button", { name: "Vérifier les règles" }).click();
+  const degradedValidationAxe = await new AxeBuilder({ page: failurePage }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  report.states.holidayFailure.validationAxe = degradedValidationAxe.violations.map((violation) => ({ id: violation.id, impact: violation.impact, nodes: violation.nodes.length, help: violation.help }));
+  if (report.states.holidayFailure.validationAxe.length) recordFailure(`holiday failure validation state has axe violations: ${JSON.stringify(report.states.holidayFailure.validationAxe)}`);
   await failureContext.close();
 
   const successContext = await browser.newContext({ viewport: { width: 375, height: 844 }, locale: "fr-FR", timezoneId: "Europe/Paris" });
@@ -165,19 +189,23 @@ try {
   report.states.staleResultCleared = await success.locator("#rule-result").isHidden();
   if (!report.states.staleResultCleared) recordFailure("stale result remains visible after changing input");
   await success.getByRole("button", { name: "Vérifier les règles" }).click();
-  report.states.ruleResults = { paidText, freeText: await success.locator("#rule-result").innerText() };
-  if (!paidText.includes("Normalement payant") || !report.states.ruleResults.freeText.includes("Normalement non payant")) {
-    recordFailure("paid/free browser results do not match expected rules");
+  report.states.ruleResults = { paidText, offChargeText: await success.locator("#rule-result").innerText() };
+  if (!paidText.includes("Droits de stationnement généralement dus") || !report.states.ruleResults.offChargeText.includes("Période généralement hors redevance") || report.states.ruleResults.offChargeText.includes("Normalement non payant")) {
+    recordFailure("paid/off-charge browser results do not preserve their scope");
   }
   await success.getByLabel("Date d’arrivée").fill("");
   await success.getByRole("button", { name: "Vérifier les règles" }).click();
   report.states.invalidInput = await success.evaluate(() => ({
     invalid: document.querySelector("#arrival-date").getAttribute("aria-invalid"),
     describedBy: document.querySelector("#arrival-date").getAttribute("aria-describedby"),
+    inlineErrorVisible: !document.querySelector("#arrival-date-error").hidden,
+    inlineError: document.querySelector("#arrival-date-error").textContent.trim(),
     focus: document.activeElement?.id,
     error: document.querySelector("#form-error").textContent.trim(),
+    errorLink: document.querySelector("#form-error a")?.getAttribute("href"),
+    errorLabel: document.querySelector("#form-error").getAttribute("aria-labelledby"),
   }));
-  if (report.states.invalidInput.invalid !== "true" || report.states.invalidInput.describedBy !== "form-error" || report.states.invalidInput.focus !== "form-error") {
+  if (report.states.invalidInput.invalid !== "true" || report.states.invalidInput.describedBy !== "arrival-date-error" || !report.states.invalidInput.inlineErrorVisible || !report.states.invalidInput.inlineError || report.states.invalidInput.focus !== "form-error" || report.states.invalidInput.errorLink !== "#arrival-date" || report.states.invalidInput.errorLabel !== "form-error-title") {
     recordFailure(`invalid input is not accessibly associated: ${JSON.stringify(report.states.invalidInput)}`);
   }
   await successContext.close();

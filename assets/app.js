@@ -17,6 +17,7 @@ const submitButton = form.querySelector("button[type='submit']");
 submitButton.disabled = true;
 submitButton.setAttribute("aria-busy", "true");
 let holidays = {};
+let calendarWarning = "";
 let lastSubmission = "";
 
 async function loadHolidays() {
@@ -24,45 +25,86 @@ async function loadHolidays() {
     const response = await fetch(assetURL("data/holidays.json"));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     holidays = await response.json();
+    calendarWarning = "";
     form.dataset.ready = "true";
     submitButton.disabled = false;
     submitButton.removeAttribute("aria-busy");
   } catch (error) {
-    showError([{ field: "form", message: "Le calendrier n’a pas pu être chargé. Rechargez la page ou consultez directement les règles officielles ci-dessous." }]);
-    form.querySelector("button[type='submit']").disabled = true;
+    holidays = {};
+    calendarWarning = "Le calendrier des jours fériés n’a pas pu être chargé. Le simulateur demandera une vérification des exceptions ; consultez aussi les règles officielles ci-dessous.";
+    form.dataset.ready = "degraded";
+    submitButton.disabled = false;
     submitButton.removeAttribute("aria-busy");
+    showError([{ field: "calendar", message: calendarWarning }]);
     console.error("Unable to load holiday fixtures", error);
   }
 }
 
-function showError(errors) {
-  resultBox.hidden = true;
-  resultBox.replaceChildren();
+function showError(errors, { preserveResult = false } = {}) {
+  if (!preserveResult) {
+    resultBox.hidden = true;
+    resultBox.replaceChildren();
+  }
   errorBox.replaceChildren();
+  for (const input of [dateInput, timeInput]) {
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-describedby");
+    const fieldError = document.querySelector(`#${input.id}-error`);
+    fieldError.hidden = true;
+    fieldError.replaceChildren();
+  }
   const title = document.createElement("p");
-  title.textContent = "Corrigez les informations suivantes :";
+  title.id = "form-error-title";
+  const validationFailure = errors.some((error) => error.field === "date" || error.field === "time" || error.field === "form");
+  title.textContent = validationFailure ? "Corrigez les informations suivantes :" : "Information à vérifier :";
+  errorBox.setAttribute("aria-labelledby", "form-error-title");
   const list = document.createElement("ul");
   for (const error of errors) {
     const item = document.createElement("li");
-    item.textContent = error.message;
+    if (error.field === "date" || error.field === "time") {
+      const input = error.field === "date" ? dateInput : timeInput;
+      const fieldError = document.querySelector(`#${input.id}-error`);
+      fieldError.textContent = error.message;
+      fieldError.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", fieldError.id);
+      const link = document.createElement("a");
+      link.href = error.field === "date" ? "#arrival-date" : "#arrival-time";
+      link.textContent = error.message;
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        input.focus({ preventScroll: true });
+      });
+      item.append(link);
+    } else {
+      item.textContent = error.message;
+    }
     list.append(item);
   }
   errorBox.append(title, list);
   errorBox.hidden = false;
-  errorBox.focus();
+  if (!preserveResult) errorBox.focus();
 }
 
 function clearError() {
   errorBox.hidden = true;
   errorBox.replaceChildren();
+  errorBox.removeAttribute("aria-labelledby");
   for (const input of [dateInput, timeInput]) {
     input.removeAttribute("aria-invalid");
     input.removeAttribute("aria-describedby");
+    const fieldError = document.querySelector(`#${input.id}-error`);
+    fieldError.hidden = true;
+    fieldError.replaceChildren();
   }
 }
 
 function renderResult(result, date, time) {
-  clearError();
+  if (calendarWarning) {
+    showError([{ field: "calendar", message: calendarWarning }], { preserveResult: true });
+  } else {
+    clearError();
+  }
   resultBox.replaceChildren();
   resultBox.dataset.period = result.period;
   const title = document.createElement("h3");
@@ -78,11 +120,18 @@ function renderResult(result, date, time) {
     item.textContent = warning;
     list.append(item);
   }
-  const source = document.createElement("a");
-  source.href = SOURCE_URLS["versailles-reglement"];
-  source.rel = "external";
-  source.textContent = "Consulter les plans et la réglementation officiels";
-  resultBox.append(title, context, explanation, list, source);
+  resultBox.append(title, context, explanation, list);
+  for (const sourceId of result.sourceIds) {
+    const source = document.createElement("a");
+    source.href = SOURCE_URLS[sourceId];
+    source.rel = "external";
+    source.textContent = "Consulter l’arrêté municipal A 2022/1280";
+    const externalNote = document.createElement("span");
+    externalNote.className = "sr-only";
+    externalNote.textContent = " (site externe)";
+    source.append(externalNote);
+    resultBox.append(source);
+  }
   resultBox.hidden = false;
   resultBox.focus({ preventScroll: true });
   resultBox.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
@@ -94,15 +143,6 @@ form.addEventListener("submit", (event) => {
   const time = timeInput.value;
   const validation = validateInput({ date, time });
   if (!validation.valid) {
-    for (const input of [dateInput, timeInput]) {
-      input.removeAttribute("aria-invalid");
-      input.removeAttribute("aria-describedby");
-    }
-    for (const error of validation.errors) {
-      const input = error.field === "date" ? dateInput : timeInput;
-      input.setAttribute("aria-invalid", "true");
-      input.setAttribute("aria-describedby", "form-error");
-    }
     showError(validation.errors);
     return;
   }
@@ -119,6 +159,9 @@ form.addEventListener("submit", (event) => {
 for (const input of [dateInput, timeInput]) {
   input.addEventListener("input", () => {
     clearError();
+    if (calendarWarning) {
+      showError([{ field: "calendar", message: calendarWarning }], { preserveResult: true });
+    }
     if (resultBox.hidden === false && lastSubmission !== `${dateInput.value}T${timeInput.value}`) {
       resultBox.hidden = true;
       resultBox.replaceChildren();

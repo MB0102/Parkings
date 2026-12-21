@@ -20,7 +20,7 @@ Help a driver choose a nearby parking option without confusing limited free time
 
 ## Positioning
 
-The page privileges traceable municipal/operator evidence over a dense map of unverified points. It explains why an option is free and when that claim stops applying.
+The page privileges traceable municipal evidence and OpenStreetMap geometry over a dense map of unverified points. Underground operator content is excluded pending a clear reuse basis. It explains the dated evidence for each condition and when that claim stops applying.
 
 ## Operating Context
 
@@ -36,7 +36,7 @@ Used before or during a trip around Versailles-Chantiers. External map links han
 
 ## Evidence on Hand
 
-Official Ville de Versailles parking/tariff pages and municipal order A 2022/1280; EFFIA Chantiers page; OpenStreetMap station, parking and segment coordinates. Research URLs and retrieval dates are recorded in `specs/001-versailles-chantiers/research.md`. The Sceaux tariff/order conflict and the Vergennes segment conflict are explicitly disclosed. The Sceaux order text includes both the first-hour-free statement in article 3 and charging from the second hour in article 12.
+Official Ville de Versailles parking/tariff pages and municipal order A 2022/1280; OpenStreetMap station, parking and segment coordinates. Underground operator content is excluded from republishing as a precaution. Research URLs and retrieval dates are recorded in `specs/001-versailles-chantiers/research.md`. The Sceaux tariff/order divergence and the Vergennes segment conflict are explicitly disclosed. Article 3 alinéa 3 concerns the Sceaux parking's first hour; article 12 separately addresses charging from the second hour.
 
 ## Product Principles
 

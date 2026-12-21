@@ -13,12 +13,12 @@
 
 **OWN-WORLD:** Cool light surface, navy road-sign typography, green/amber/blue textual statuses, ruled option rows, compact distance labels, Lexend/Source Sans, authored transport icons, one functional form panel.
 
-**STORY:** The driver understands which options have limited free time, which streets are normally free only outside charged periods, and why signs/exceptions still matter; they then open a route or official source.
+**STORY:** The driver understands which options have limited free time and which streets are generally outside municipal charging only during particular periods; this never establishes permission to park or gratuity on a specific segment, and signs/exceptions still matter. They then open a route or official source.
 
 **FIRST VIEWPORT:** Header, concise H1 and caveat on the left; labelled date/time panel on the right. The first option row begins immediately below, with status and distance visible before detail.
 
-**FORM:** Operational reading list derived directly from the requested task; `seed: none (unavailable)`. Signature interaction: submitting a date/time transforms the panel into a sourced rule explanation with focus and live-region feedback.
+**FORM:** Operational reading list derived directly from the requested task; `seed: none (unavailable)`. Signature interaction: submitting a date/time transforms the panel into a sourced rule explanation with focus and live-region feedback. If the holiday calendar cannot load, submission remains available and returns `exception-review` with independently detectable Sunday/August exceptions and signage/special-zone warnings; a persistent non-validation warning identifies the unverified calendar.
 
-**FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+**FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance". Direct visual approval has not been obtained: image analysis returned HTTP 403, so automated measurements are not visual approval.
 
-**Open decisions:** None blocking. Fonts are self-hosted; external maps open only after explicit user action.
+**Open decisions:** Independent reuse/legal review, direct visual review, Spec Kit convergence, and post-deployment verification remain open. Fonts are self-hosted; external maps open only after explicit user action.

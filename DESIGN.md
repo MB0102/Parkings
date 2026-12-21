@@ -24,7 +24,7 @@ A municipal wayfinding sheet translated to a mobile web page: clear road-sign hi
 - A single ordered list of parking options; each row carries status, name/address, conditions, distance, details, and actions.
 - Native `details` elements for tariffs and evidence; no modal.
 - Inline authored SVG icons with a consistent 2 px stroke; status always includes text.
-- Result panel with paid/free/review variants and an actionable error summary.
+- Result panel with `paid`, `off-charge` and `exception-review` variants and an actionable error summary.
 
 ## Motion
 

@@ -1,14 +1,6 @@
 export const SOURCE_URLS = Object.freeze({
-  "versailles-reglement": "https://paiementenligne.versailles.fr/faq#qst-6",
-  "versailles-tarifs": "https://www.versailles.fr/349/se-deplacer/stationnements-et-parkings/tarifs-de-stationnement.htm",
+  "versailles-reglement": "https://paiementenligne.versailles.fr/VER0038/Nouvelle%20r%C3%A8glementation%20du%20stationnement%20payant.pdf?version=20260707131008",
 });
-
-const SPECIAL_AREAS = new Set([
-  "jacques-boyceau",
-  "gilbert-guingand",
-  "leon-gatin",
-  "pierre-coubertin",
-]);
 
 const pad = (value) => String(value).padStart(2, "0");
 
@@ -63,7 +55,7 @@ function baseResult(period, title, explanation, warnings = []) {
       "Cette estimation ne remplace pas les panneaux, les marquages au sol ni les arrêtés temporaires sur place.",
       ...warnings,
     ],
-    sourceIds: ["versailles-reglement", "versailles-tarifs"],
+    sourceIds: ["versailles-reglement"],
   };
 }
 
@@ -79,34 +71,51 @@ export function evaluateRule({ date, time, area = "chantiers-general", holidays 
     ...baseResult(period, title, explanation, warnings),
   });
 
-  if (SPECIAL_AREAS.has(area)) {
+  if (area !== "chantiers-general") {
     return makeResult(
       "exception-review",
       "Réglementation spécifique à vérifier",
-      "Cette voie relève d’une réglementation spécifique (article 9 ou secteur Rive-Droite). Le simulateur général ne peut pas conclure ; consultez l’arrêté et les panneaux du tronçon.",
-      ["Du 1er juin au 30 septembre, certaines de ces voies sont payantes tous les jours, y compris dimanche et jours fériés, sur les périodes 9h–12h30 et 14h–19h."],
+      "Ce simulateur couvre uniquement les périodes générales de redevance de la voirie du secteur Chantiers. Pour ce parking ou cette autre voie, consultez le régime qui lui est propre, l’arrêté municipal et les panneaux sur place.",
+      ["Les périodes générales de Chantiers ne s’appliquent pas automatiquement aux parkings, aux autres secteurs ni aux voies soumises à une exception."],
     );
   }
 
   const [year, month] = date.split("-").map(Number);
   const yearHolidays = holidays[String(year)];
-  if (!Array.isArray(yearHolidays)) {
-    return makeResult(
-      "exception-review",
-      "Calendrier des jours fériés non vérifié",
-      `Les jours fériés ${year} ne sont pas dans les fixtures vérifiées de cette page. Ajoutez un calendrier relu avant de conclure pour cette date.`,
-    );
-  }
-
+  const calendarVerified = Array.isArray(yearHolidays);
   const isSunday = dayOfWeek(date) === 0;
-  const isHoliday = yearHolidays.includes(date);
+  const isHoliday = calendarVerified && yearHolidays.includes(date);
   const isAugust = month === 8;
   const minutes = minuteOfDay(time);
   const inPaidPeriod = (minutes >= 9 * 60 && minutes < 12 * 60 + 30)
     || (minutes >= 14 * 60 && minutes < 19 * 60);
   const timeLabel = inPaidPeriod
-    ? "dans une période normalement payante (9h–12h30 ou 14h–19h)"
-    : "en dehors des périodes normalement payantes";
+    ? "entre 9h et 12h30 ou entre 14h et 19h"
+    : "en dehors de ces périodes";
+  const scopeWarning = "Cette estimation porte uniquement sur les périodes générales de redevance des emplacements payants de voirie. Elle ne s’applique pas aux parkings comme Sceaux ou Europe et ne démontre ni l’autorisation de stationner ni la gratuité du tronçon : identifiez sa zone et ses panneaux.";
+  const sundayWarning = "Certaines voies listées à l’article 12 restent payantes le dimanche de 9h à 12h30.";
+  const augustWarning = "En août, l’article 13 maintient le paiement sur les voies qu’il énumère ; Noailles et Limoges n’y figurent pas dans le document consulté, mais les panneaux et arrêtés actuels restent à vérifier.";
+
+  if (!calendarVerified) {
+    const knownExceptions = [
+      isSunday ? "dimanche" : null,
+      isAugust ? "mois d’août" : null,
+    ].filter(Boolean);
+    const exceptionExplanation = knownExceptions.length
+      ? ` Les exceptions indépendantes du calendrier s’appliquent également : ${knownExceptions.join(" et ")}.`
+      : " Ni le dimanche ni le mois d’août ne sont détectés pour cette date, mais cela ne suffit pas à conclure.";
+    return makeResult(
+      "exception-review",
+      "Calendrier des jours fériés non vérifié",
+      `Les jours fériés ${year} ne sont pas dans les fixtures vérifiées de cette page. Ajoutez un calendrier relu avant de conclure pour cette date.${exceptionExplanation} Consultez les articles 12 et 13, les voies listées et les panneaux sur place.`,
+      [
+        scopeWarning,
+        "L’absence de calendrier vérifié ne permet pas de confirmer ni d’exclure un jour férié pour cette date.",
+        ...(isSunday ? [sundayWarning] : []),
+        ...(isAugust ? [augustWarning] : []),
+      ],
+    );
+  }
 
   if (isSunday || isHoliday || isAugust) {
     const reasons = [
@@ -117,27 +126,24 @@ export function evaluateRule({ date, time, area = "chantiers-general", holidays 
     return makeResult(
       "exception-review",
       "Vérification nécessaire sur place",
-      `Date sélectionnée : ${reasons}, ${timeLabel}. La règle générale comporte des exceptions ; certaines voies restent payantes. Ne déduisez pas une gratuité générale.`,
-      [
-        "Des voies listées à l’article 12 restent notamment payantes le dimanche matin.",
-        "En août, le stationnement payant est maintenu sur les voies énumérées à l’article 13.",
-      ],
+      `Date sélectionnée : ${reasons}, ${timeLabel}. Pour les emplacements payants de voirie concernés, l’article 12 prévoit généralement une exception le dimanche, les jours fériés et en août, mais des voies listées conservent un régime particulier. Cette règle de voirie ne s’applique pas aux parkings Sceaux ou Europe et ne démontre pas que le tronçon choisi est concerné.`,
+      [scopeWarning, ...(isSunday ? [sundayWarning] : []), ...(isAugust ? [augustWarning] : [])],
     );
   }
 
   if (inPaidPeriod) {
     return makeResult(
       "paid",
-      "Normalement payant à cette heure",
-      `Du lundi au samedi hors jour férié et hors exceptions, la redevance est normalement due ${timeLabel}. La durée maximale dépend du tronçon : 4h15 en zone rouge, 8h30 en zone verte ou orange dans l’arrêté consulté.`,
-      ["Le tarif et la durée dépendent de la zone rouge, verte ou orange du tronçon exact."],
+      "Droits de stationnement généralement dus",
+      `Sur les emplacements payants de voirie du secteur Chantiers concernés, du lundi au samedi hors jour férié et hors août, la redevance est normalement due ${timeLabel}. L’article 10 de l’arrêté consulté prévoit une durée maximale de 4h15 en zone rouge et de 8h30 en zone verte ou orange ; identifiez la zone et les panneaux du tronçon.`,
+      [scopeWarning, "Cette indication ne prouve pas que le tronçon choisi est un emplacement payant délimité."],
     );
   }
 
   return makeResult(
-    "normally-free",
-    "Normalement non payant à cette heure",
-    `Du lundi au samedi hors jour férié et hors mois d’août, vous êtes ${timeLabel}. La règle générale prévoit notamment une pause de gratuité de 12h30 à 14h.`,
-    ["Cette conclusion vaut pour la règle générale du secteur Chantiers, pas pour les voies à régime spécifique ni pour un parking en ouvrage."],
+    "off-charge",
+    "Période généralement hors redevance, tronçon à vérifier",
+    `Pour les emplacements payants de voirie du secteur Chantiers concernés, l’article 12 prévoit généralement l’absence de redevance ${timeLabel}, du lundi au samedi hors jour férié et hors août. Cela ne démontre pas que le tronçon choisi est un emplacement payant délimité, ni que le stationnement y est autorisé ou gratuit.`,
+    [scopeWarning, "Vérifiez la zone, les emplacements délimités, les restrictions locales et les arrêtés actuels avant de vous garer."],
   );
 }

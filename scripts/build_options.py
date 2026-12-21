@@ -52,7 +52,8 @@ def render_option(option: dict) -> str:
     status_class, icon = STATUS[option["category"]]
     details: list[str] = []
     if option["freeCondition"]:
-        details.append(f'                <p><strong>Condition de gratuité :</strong> {escape(option["freeCondition"])}</p>')
+        label = "Période généralement hors redevance" if option["category"] == "time-rule" else "Condition de gratuité affichée"
+        details.append(f'                <p><strong>{label} :</strong> {escape(option["freeCondition"])}</p>')
     if option["paidCondition"]:
         details.append(f'                <p><strong>Payant :</strong> {escape(option["paidCondition"])}</p>')
     limitations = "\n".join(
@@ -65,7 +66,8 @@ def render_option(option: dict) -> str:
         "</li>"
         for source in option["sources"]
     )
-    street_note = " · point de tronçon, pas une place" if option["category"] == "time-rule" else ""
+    location_note = "centre de boîte englobante du tronçon, pas une place" if option["category"] == "time-rule" else "centre de boîte englobante de l’emprise, pas une place ni une entrée"
+    street_note = f" · {location_note}" if option["location"].get("method") == "osm-way-bbox-centre" else ""
     return f'''        <li class="option-item" data-option-id="{option_id}" data-category="{escape(option["category"], quote=True)}">
           <div class="distance-marker" aria-label="{escape(distance_label, quote=True)}"><strong>{number}</strong><span>{unit}</span></div>
           <div class="option-main">
@@ -101,7 +103,44 @@ def render_option(option: dict) -> str:
         </li>'''
 
 
+CURATED_OPTION_IDS = (
+    "rue-noailles-673668471",
+    "parking-sceaux",
+    "rue-limoges-22696292",
+    "parking-europe",
+)
+
+
+def validate_selection(data: dict) -> None:
+    """Enforce the explicit, non-exhaustive editorial list and evidence contract."""
+    options = data["options"]
+    option_ids = [option["id"] for option in options]
+    if len(option_ids) != len(set(option_ids)):
+        raise ValueError("Curated option IDs must be unique")
+    if set(option_ids) != set(CURATED_OPTION_IDS):
+        raise ValueError("Options differ from the explicitly reviewed editorial list")
+    decision_ids = {item["id"] for item in data.get("reuseDecisions", [])}
+    for option in options:
+        if option["status"] not in {"official-confirmed", "official-dated"}:
+            raise ValueError(f"Unconfirmed option cannot be rendered: {option['id']}")
+        if not isinstance(option["distanceMeters"], int) or option["distanceMeters"] < 0:
+            raise ValueError(f"Option lacks a non-negative integer distance: {option['id']}")
+        if option["location"].get("method") != "osm-way-bbox-centre":
+            raise ValueError(f"Option lacks reproducible OSM bounds: {option['id']}")
+        if not option["limitations"]:
+            raise ValueError(f"Option lacks material limitations: {option['id']}")
+        official_sources = [
+            source for source in option["sources"]
+            if source["publisher"] == "Ville de Versailles"
+            and source["documentDate"]
+            and source["reuseDecisionId"] in decision_ids
+        ]
+        if not official_sources:
+            raise ValueError(f"Option lacks dated official evidence and reuse decision: {option['id']}")
+
+
 def render(html: str, data: dict) -> str:
+    validate_selection(data)
     options = sorted(data["options"], key=lambda item: item["distanceMeters"])
     generated = "\n".join(render_option(option) for option in options)
     list_html = (

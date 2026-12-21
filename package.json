@@ -5,10 +5,11 @@
   "type": "module",
   "description": "Guide statique et sourcé du stationnement près de Versailles-Chantiers",
   "scripts": {
-    "test": "python3 scripts/build_options.py --check && npm run test:sources && npm run test:rules && npm run test:browser && npm run test:layout",
+    "test": "python3 scripts/build_options.py --check && npm run test:sources && npm run test:rules && npm run test:browser && npm run test:a11y && npm run test:layout",
     "test:sources": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
     "test:rules": "node --test tests/test_rules.mjs",
     "test:browser": "node tests/test_browser.mjs",
+    "test:a11y": "node tests/test_accessibility.mjs",
     "test:layout": "node tests/audit_layout.mjs",
     "build": "python3 scripts/build_options.py",
     "serve": "python3 scripts/serve.py --port 8931"
