@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparer les options de stationnement gratuit ou à conditions près de la gare de Versailles-Chantiers, avec sources, distances et règles horaires.">
+  <meta name="theme-color" content="#14213d">
+  <title>Se garer près de Versailles-Chantiers : conditions et sources</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314213d'/%3E%3Cpath d='M23 47V17h12c9 0 14 4 14 12S44 41 35 41h-7v6zm5-11h7c5 0 8-2 8-7s-3-7-8-7h-7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#main-content" aria-label="Parking Versailles, retour en haut">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7"></rect><path d="M11 24V8h7a6 6 0 0 1 0 12h-4v4zm4-8h3a2 2 0 0 0 0-4h-3z"></path></svg>
+        <span>Parking <strong>Versailles</strong></span>
+      </a>
+      <nav aria-label="Sections de la page">
+        <a href="#options">Les options</a>
+        <a href="#regles">Vérifier l’horaire</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <h1 id="page-title">Où se garer près de<br> <span>Versailles-Chantiers.</span></h1>
+        <p class="lede">Comparez les conditions, les limites et les distances avant de partir, avec les sources et les réserves visibles.</p>
+        <div class="truth-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7h.01"></path></svg>
+          <p><strong>Pas de place garantie.</strong> Les disponibilités en temps réel ne sont pas publiées ici. Vérifiez toujours les panneaux et les tarifs sur place.</p>
+        </div>
+        <p class="checked">Sources revérifiées le <time datetime="2026-12-21">21 décembre 2026</time></p>
+      </div>
+
+      <div class="rule-panel" id="regles">
+        <div class="panel-heading">
+          <span class="panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+          <div>
+            <h2>Vous arrivez quand ?</h2>
+            <p>Voirie du secteur Chantiers</p>
+          </div>
+        </div>
+        <noscript><p class="noscript-note">Le simulateur nécessite JavaScript. Les règles générales et les liens officiels restent consultables dans la section <a href="#regles-detail">Règles horaires</a>.</p></noscript>
+        <form id="rule-form" class="js-only" novalidate hidden>
+          <div class="field-row">
+            <div class="field">
+              <label for="arrival-date">Date d’arrivée</label>
+              <input id="arrival-date" name="date" type="date" min="2026-01-01" max="2027-12-31" required autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="arrival-time">Heure d’arrivée</label>
+              <input id="arrival-time" name="time" type="time" required autocomplete="off">
+            </div>
+          </div>
+          <div id="form-error" class="form-error" role="alert" tabindex="-1" hidden></div>
+          <button class="primary-button" type="submit">
+            Vérifier les règles
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+          </button>
+        </form>
+        <div id="rule-result" class="rule-result" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></div>
+        <p class="panel-footnote">Estimation de la règle générale, pas un titre de stationnement.</p>
+      </div>
+    </section>
+
+    <section class="options-section" id="options" aria-labelledby="options-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="options-title">Les options à connaître</h2>
+          <p>De la plus proche à la plus éloignée. Distances à vol d’oiseau depuis le point gare OpenStreetMap.</p>
+        </div>
+        <span class="option-count">5 options documentées</span>
+      </div>
+
+      <ol class="option-list">
+        <!-- OPTIONS:START -->
+        <li class="option-item" data-option-id="effia-chantiers" data-category="limited-free">
+          <div class="distance-marker" aria-label="Environ 131 mètres à vol d’oiseau"><strong>131</strong><span>m</span></div>
+          <div class="option-main">
+            <div class="option-topline">
+              <span class="status status-limited"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>15 min à 0,00 €, à confirmer</span>
+              <span class="option-type">Parking souterrain</span>
+            </div>
+            <h3>Parking EFFIA Versailles Chantiers</h3>
+            <p class="address">9 rue des Étangs Gobert, 78000 Versailles</p>
+            <p class="option-summary">Tarif voiture affiché sans réservation : 15 minutes à 0,00 €, 30 minutes à 1,70 € et 1 heure à 3,00 €.</p>
+            <p class="option-meta">Sources revérifiées le <time datetime="2026-12-21">21 décembre 2026</time></p>
+            <details>
+              <summary>Conditions, limites et sources</summary>
+              <div class="detail-body">
+                <p><strong>Condition de gratuité :</strong> La grille EFFIA affiche 15 minutes à 0,00 € pour une voiture, sans réservation préalable. Confirmer sur place que le tarif applicable correspond à cette ligne.</p>
+                <p><strong>Payant :</strong> 30 minutes : 1,70 € ; 1 heure : 3,00 € ; 3 heures : 7,90 € ; 24 heures : 22,90 € selon la grille consultée.</p>
+                <ul class="limitation-list">
+                  <li>La ligne 15 minutes à 0,00 € ne garantit pas les conditions réelles d’accès ni la disponibilité.</li>
+                  <li>Hauteur maximale annoncée : 1,90 m.</li>
+                  <li>Ouverture 24h/24 et 7j/7 annoncée ; disponibilité des places non publiée.</li>
+                </ul>
+                <p class="availability">Disponibilité en temps réel inconnue ; accès sans réservation sous réserve de places disponibles.</p>
+                <ul class="source-links">
+                  <li><a href="https://www.effia.com/parking/parking-versailles-chantiers-effia" rel="external">EFFIA : Parking EFFIA Versailles Chantiers : accès, caractéristiques et tarifs sur place<span class="sr-only"> (site externe)</span></a><span>Page consultée sans date de tarif explicite · consulté le 21 décembre 2026</span></li>
+                </ul>
+              </div>
+            </details>
+            <div class="option-actions">
+              <a class="route-link" data-route href="https://www.google.com/maps/dir/?api=1&amp;destination=48.796263%2C2.134195" rel="external">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 7-7 2-2 7Z"></path><path d="m13 13 4-4"></path></svg>
+                Itinéraire<span class="sr-only"> vers Parking EFFIA Versailles Chantiers (site externe)</span>
+              </a>
+              <span class="distance-note">à vol d’oiseau</span>
+            </div>
+          </div>
+        </li>
+        <li class="option-item" data-option-id="rue-noailles-673668471" data-category="time-rule">
+          <div class="distance-marker" aria-label="Environ 288 mètres à vol d’oiseau"><strong>288</strong><span>m</span></div>
+          <div class="option-main">
+            <div class="option-topline">
+              <span class="status status-conditional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4Z"></path><path d="M12 9v5M12 17h.01"></path></svg>Selon l’horaire</span>
+              <span class="option-type">Voirie · zone verte · tronçon précis</span>
+            </div>
+            <h3>Rue de Noailles : tronçon avec places latérales</h3>
+            <p class="address">Rue de Noailles, secteur Chantiers, 78000 Versailles : point OSM way 673668471</p>
+            <p class="option-summary">Zone verte dans l’arrêté : normalement non payant avant 9h, de 12h30 à 14h et après 19h, du lundi au samedi hors exceptions. OSM documente des places latérales sur ce tronçon.</p>
+            <p class="option-meta">Sources revérifiées le <time datetime="2026-12-21">21 décembre 2026</time></p>
+            <details>
+              <summary>Conditions, limites et sources</summary>
+              <div class="detail-body">
+                <p><strong>Condition de gratuité :</strong> Périodes normalement non payantes selon les articles 7 et 12 : avant 9h, 12h30–14h et après 19h, du lundi au samedi hors dimanche, jour férié et août.</p>
+                <p><strong>Payant :</strong> Zone verte : redevance normalement due 9h–12h30 et 14h–19h ; durée maximale de 8h30 dans le règlement annexé à l’arrêté consulté.</p>
+                <ul class="limitation-list">
+                  <li>Le point représente un tronçon, pas une place précise ni une disponibilité.</li>
+                  <li>OSM indique parking:both=street_side sur ce tronçon ; la signalisation et les marquages au sol priment.</li>
+                  <li>L’arrêté A 2022/1280 est ancien : vérifier les arrêtés et panneaux actuels.</li>
+                </ul>
+                <p class="availability">Disponibilité des emplacements inconnue ; aucune place n’est réservée ou garantie.</p>
+                <ul class="source-links">
+                  <li><a href="https://paiementenligne.versailles.fr/VER0038/Nouvelle%20r%C3%A8glementation%20du%20stationnement%20payant.pdf?version=20260707131008" rel="external">Ville de Versailles : Arrêté municipal A 2022/1280, article 7 alinéa 2 et articles 12–13<span class="sr-only"> (site externe)</span></a><span>Date d’effet : 1er juillet 2022 ; URL de portail consultée en 2026 · consulté le 21 décembre 2026</span></li>
+                  <li><a href="https://www.openstreetmap.org/way/673668471" rel="external">OpenStreetMap contributors : Rue de Noailles : way 673668471<span class="sr-only"> (site externe)</span></a><span>Donnée contributive consultée le 21 décembre 2026 · consulté le 21 décembre 2026</span></li>
+                </ul>
+              </div>
+            </details>
+            <div class="option-actions">
+              <a class="route-link" data-route href="https://www.google.com/maps/dir/?api=1&amp;destination=48.7979841%2C2.1345623" rel="external">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 7-7 2-2 7Z"></path><path d="m13 13 4-4"></path></svg>
+                Itinéraire<span class="sr-only"> vers Rue de Noailles : tronçon avec places latérales (site externe)</span>
+              </a>
+              <span class="distance-note">à vol d’oiseau · point de tronçon, pas une place</span>
+            </div>
+          </div>
+        </li>
+        <li class="option-item" data-option-id="parking-sceaux" data-category="paid-fallback">
+          <div class="distance-marker" aria-label="Environ 521 mètres à vol d’oiseau"><strong>521</strong><span>m</span></div>
+          <div class="option-main">
+            <div class="option-topline">
+              <span class="status status-conditional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4Z"></path><path d="M12 9v5M12 17h.01"></path></svg>Payant · tarif à confirmer</span>
+              <span class="option-type">Parking aérien · repli</span>
+            </div>
+            <h3>Parking de l’avenue de Sceaux</h3>
+            <p class="address">Avenue de Sceaux, 78000 Versailles</p>
+            <p class="option-summary">Repli payant : le tableau municipal daté du 1er janvier 2025 affiche 2,20 € pour la première heure, de 8h à 19h. La gratuité n’est pas confirmée.</p>
+            <p class="option-meta">Sources revérifiées le <time datetime="2026-12-21">21 décembre 2026</time></p>
+            <details>
+              <summary>Conditions, limites et sources</summary>
+              <div class="detail-body">
+                <p><strong>Payant :</strong> Première heure : 2,20 € ; deuxième heure : 2,60 € ; troisième heure : 2,80 € selon le tableau daté du 1er janvier 2025, à confirmer.</p>
+                <ul class="limitation-list">
+                  <li>Les articles 3 et 12 de l’arrêté A 2022/1280 indiquent une première heure gratuite puis une redevance à partir de la 2e heure, ce qui contredit le tableau municipal affichant 2,20 € dès la première heure.</li>
+                  <li>En cas de contradiction, la gratuité n’est pas présumée ; demander confirmation à la Ville ou au gestionnaire.</li>
+                  <li>Le tableau est daté de 2025 malgré le titre de page Tarif 2026.</li>
+                </ul>
+                <p class="availability">Disponibilité en temps réel inconnue ; consulter la signalisation et le gestionnaire.</p>
+                <ul class="source-links">
+                  <li><a href="https://www.versailles.fr/349/se-deplacer/stationnements-et-parkings/tarifs-de-stationnement.htm" rel="external">Ville de Versailles : Tarifs de stationnement : Parking de l’avenue de Sceaux<span class="sr-only"> (site externe)</span></a><span>Titre de page 2026 ; tableau daté du 1er janvier 2025 · consulté le 21 décembre 2026</span></li>
+                  <li><a href="https://paiementenligne.versailles.fr/VER0038/Nouvelle%20r%C3%A8glementation%20du%20stationnement%20payant.pdf?version=20260707131008" rel="external">Ville de Versailles : Arrêté municipal A 2022/1280, articles 3 et 12 : exception Sceaux<span class="sr-only"> (site externe)</span></a><span>Date d’effet : 1er juillet 2022 · consulté le 21 décembre 2026</span></li>
+                  <li><a href="https://www.openstreetmap.org/way/19741899" rel="external">OpenStreetMap contributors : Parking de l’avenue de Sceaux : way 19741899<span class="sr-only"> (site externe)</span></a><span>Donnée contributive consultée le 21 décembre 2026 · consulté le 21 décembre 2026</span></li>
+                </ul>
+              </div>
+            </details>
+            <div class="option-actions">
+              <a class="route-link" data-route href="https://www.google.com/maps/dir/?api=1&amp;destination=48.7981815%2C2.1297065" rel="external">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 7-7 2-2 7Z"></path><path d="m13 13 4-4"></path></svg>
+                Itinéraire<span class="sr-only"> vers Parking de l’avenue de Sceaux (site externe)</span>
+              </a>
+              <span class="distance-note">à vol d’oiseau</span>
+            </div>
+          </div>
+        </li>
+        <li class="option-item" data-option-id="rue-limoges-22696292" data-category="time-rule">
+          <div class="distance-marker" aria-label="Environ 555 mètres à vol d’oiseau"><strong>555</strong><span>m</span></div>
+          <div class="option-main">
+            <div class="option-topline">
+              <span class="status status-conditional"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4Z"></path><path d="M12 9v5M12 17h.01"></path></svg>Selon l’horaire</span>
+              <span class="option-type">Voirie · zone verte · un côté documenté</span>
+            </div>
+            <h3>Rue de Limoges : tronçon avec places d’un côté</h3>
+            <p class="address">Rue de Limoges, secteur Chantiers, 78000 Versailles : point OSM way 22696292</p>
+            <p class="option-summary">Zone verte dans l’arrêté : mêmes périodes normalement non payantes qu’à Noailles. OSM documente des places sur un seul côté de ce tronçon.</p>
+            <p class="option-meta">Sources revérifiées le <time datetime="2026-12-21">21 décembre 2026</time></p>
+            <details>
+              <summary>Conditions, limites et sources</summary>
+              <div class="detail-body">
+                <p><strong>Condition de gratuité :</strong> Avant 9h, 12h30–14h et après 19h selon les articles 7 et 12, du lundi au samedi hors exceptions.</p>
+                <p><strong>Payant :</strong> Zone verte : redevance normalement due 9h–12h30 et 14h–19h ; durée maximale de 8h30 dans le règlement annexé.</p>
+                <ul class="limitation-list">
+                  <li>Le point représente un tronçon, pas une place précise ni une disponibilité.</li>
+                  <li>OSM indique parking:left=lane et parking:right=no (gauche/droite au sens du tracé OSM) ; vérifier le côté et les panneaux sur place.</li>
+                  <li>L’arrêté A 2022/1280 est ancien : vérifier les arrêtés et panneaux actuels.</li>
+                </ul>
+                <p class="availability">Disponibilité des emplacements inconnue ; aucune place n’est réservée ou garantie.</p>
+                <ul class="source-links">
+                  <li><a href="https://paiementenligne.versailles.fr/VER0038/Nouvelle%20r%C3%A8glementation%20du%20stationnement%20payant.pdf?version=20260707131008" rel="external">Ville de Versailles : Arrêté municipal A 2022/1280, article 7 alinéa 2 et articles 12–13<span class="sr-only"> (site externe)</span></a><span>Date d’effet : 1er juillet 2022 · consulté le 21 décembre 2026</span></li>
+                  <li><a href="https://www.openstreetmap.org/way/22696292" rel="external">OpenStreetMap contributors : Rue de Limoges : way 22696292<span class="sr-only"> (site externe)</span></a><span>Donnée contributive consultée le 21 décembre 2026 · consulté le 21 décembre 2026</span></li>
+                </ul>
+              </div>
+            </details>
+            <div class="option-actions">
+              <a class="route-link" data-route href="https://www.google.com/maps/dir/?api=1&amp;destination=48.7999644%2C2.1322287" rel="external">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 7-7 2-2 7Z"></path><path d="m13 13 4-4"></path></svg>
+                Itinéraire<span class="sr-only"> vers Rue de Limoges : tronçon avec places d’un côté (site externe)</span>
+              </a>
+              <span class="distance-note">à vol d’oiseau · point de tronçon, pas une place</span>
+            </div>
+          </div>
+        </li>
+        <li class="option-item" data-option-id="parking-europe" data-category="limited-free">
+          <div class="distance-marker" aria-label="Environ 1,01 kilomètres à vol d’oiseau"><strong>1,01</strong><span>km</span></div>
+          <div class="option-main">
+            <div class="option-topline">
+              <span class="status status-limited"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>1re heure gratuite selon tableau 2025</span>
+              <span class="option-type">Parking aérien</span>
+            </div>
+            <h3>Parking de l’avenue de l’Europe</h3>
+            <p class="address">Avenue de l’Europe, 78000 Versailles</p>
+            <p class="option-summary">La Ville indique la première heure gratuite de 8h à 19h tous les jours. Le tableau tarifaire est daté du 1er janvier 2025 malgré un titre de page 2026.</p>
+            <p class="option-meta">Sources revérifiées le <time datetime="2026-12-21">21 décembre 2026</time></p>
+            <details>
+              <summary>Conditions, limites et sources</summary>
+              <div class="detail-body">
+                <p><strong>Condition de gratuité :</strong> Première heure gratuite, de 8h à 19h tous les jours, selon le tableau municipal daté du 1er janvier 2025 ; actualité à confirmer.</p>
+                <p><strong>Payant :</strong> Heures suivantes : 0,60 € le quart d’heure dans le tableau daté du 1er janvier 2025. Tarif à confirmer avant déplacement.</p>
+                <ul class="limitation-list">
+                  <li>La première heure gratuite ne s’applique que dans la plage 8h–19h indiquée par la Ville.</li>
+                  <li>La page est intitulée Tarif 2026 mais son tableau porte la mention Tarifs au 01 janvier 2025 : actualité à confirmer.</li>
+                  <li>Des restrictions temporaires ou événements peuvent modifier l’accès.</li>
+                </ul>
+                <p class="availability">Disponibilité en temps réel inconnue ; consulter la signalisation et les restrictions locales.</p>
+                <ul class="source-links">
+                  <li><a href="https://www.versailles.fr/349/se-deplacer/stationnements-et-parkings/tarifs-de-stationnement.htm" rel="external">Ville de Versailles : Tarifs de stationnement : Parking de l’avenue de l’Europe<span class="sr-only"> (site externe)</span></a><span>Titre de page 2026 ; tableau daté du 1er janvier 2025 · consulté le 21 décembre 2026</span></li>
+                  <li><a href="https://www.openstreetmap.org/way/19786795" rel="external">OpenStreetMap contributors : Parking place de l’Europe : way 19786795<span class="sr-only"> (site externe)</span></a><span>Donnée contributive consultée le 21 décembre 2026 · consulté le 21 décembre 2026</span></li>
+                </ul>
+              </div>
+            </details>
+            <div class="option-actions">
+              <a class="route-link" data-route href="https://www.google.com/maps/dir/?api=1&amp;destination=48.8036754%2C2.1296382" rel="external">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 7-7 2-2 7Z"></path><path d="m13 13 4-4"></path></svg>
+                Itinéraire<span class="sr-only"> vers Parking de l’avenue de l’Europe (site externe)</span>
+              </a>
+              <span class="distance-note">à vol d’oiseau</span>
+            </div>
+          </div>
+        </li>
+        <!-- OPTIONS:END -->
+      </ol>
+      <p class="list-caveat">Les tarifs et règles sont des informations datées, à confirmer sur place. EFFIA affiche 15 minutes à 0,00 € ; le tableau Europe, daté de 2025, affiche la première heure gratuite. Sceaux est un repli payant dont les sources se contredisent. Aucune option ne garantit une place libre.</p>
+    </section>
+
+    <section class="rules-detail" id="regles-detail" aria-labelledby="rules-detail-title">
+      <div class="section-heading compact">
+        <div>
+          <h2 id="rules-detail-title">La règle de voirie, en clair</h2>
+          <p>Secteur Chantiers · règle générale de l’arrêté municipal consulté</p>
+        </div>
+      </div>
+      <div class="time-band" role="img" aria-label="De minuit à 9 heures : normalement non payant. De 9 heures à 12 heures 30 : payant. De 12 heures 30 à 14 heures : normalement non payant. De 14 heures à 19 heures : payant. Après 19 heures : normalement non payant.">
+        <div class="band-free" style="--band:37.5"><span>00h–09h</span><strong>Normalement non payant</strong></div>
+        <div class="band-paid" style="--band:14.583"><span>09h–12h30</span><strong>Payant</strong></div>
+        <div class="band-free" style="--band:6.25"><span>12h30–14h</span><strong>Pause</strong></div>
+        <div class="band-paid" style="--band:20.833"><span>14h–19h</span><strong>Payant</strong></div>
+        <div class="band-free" style="--band:20.833"><span>19h–24h</span><strong>Normalement non payant</strong></div>
+      </div>
+      <div class="rule-notes">
+        <p><strong>Lundi au samedi.</strong> Règle générale hors jour férié et hors mois d’août.</p>
+        <p><strong>Dimanche, jours fériés, août.</strong> Des exceptions de voies s’appliquent : ne présumez pas que tout est gratuit.</p>
+        <p><strong>Parkings en ouvrage.</strong> Leurs horaires et tarifs sont indépendants de cette règle de voirie.</p>
+      </div>
+      <a class="text-link" href="https://www.versailles.fr/130/se-deplacer/stationnements-et-parkings.htm" rel="external">Voir les règles et exceptions de la Ville de Versailles</a>
+    </section>
+
+    <section class="sources-section" id="sources" aria-labelledby="sources-title">
+      <div class="sources-intro">
+        <h2 id="sources-title">D’où viennent ces informations ?</h2>
+        <p>Les sources officielles priment sur les tags contributifs. Les contradictions sont signalées sans présumer l’interprétation la plus favorable.</p>
+      </div>
+      <div class="source-list">
+        <details>
+          <summary>Ville de Versailles <span>Règles, tarifs et exceptions</span></summary>
+          <div class="detail-body">
+            <p>Pages stationnements et tarifs, FAQ du portail de paiement et arrêté municipal A 2022/1280, articles 7, 9, 10, 12 et 13.</p>
+            <ul class="link-list">
+              <li><a href="https://www.versailles.fr/130/se-deplacer/stationnements-et-parkings.htm" rel="external">Stationnements et parkings</a></li>
+              <li><a href="https://www.versailles.fr/349/se-deplacer/stationnements-et-parkings/tarifs-de-stationnement.htm" rel="external">Tarifs de stationnement</a></li>
+              <li><a href="https://paiementenligne.versailles.fr/faq#qst-6" rel="external">Plans et réglementation sur le portail officiel</a></li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>EFFIA <span>Parking Chantiers</span></summary>
+          <div class="detail-body">
+            <p>Adresse, coordonnées, ouverture, hauteur et tarifs sans réservation consultés le 21 décembre 2026.</p>
+            <a class="text-link" href="https://www.effia.com/parking/parking-versailles-chantiers-effia" rel="external">Fiche du parking Chantiers</a>
+          </div>
+        </details>
+        <details>
+          <summary>OpenStreetMap <span>Coordonnées et accès documentés</span></summary>
+          <div class="detail-body">
+            <p>Le point gare est le nœud railway station 3497428295 (48.7954702, 2.1355157). Les coordonnées des parkings et des tronçons de Noailles et Limoges servent aux distances et aux liens d’itinéraire.</p>
+            <p>Les tags de stationnement sont limités au tronçon cité. Un tag <code>fee=no</code> contredit par l’arrêté municipal n’est pas utilisé comme recommandation. L’absence de tag ne signifie jamais « gratuit ».</p>
+            <p>© OpenStreetMap contributors, données sous <a href="https://www.openstreetmap.org/copyright" rel="external">ODbL 1.0</a>.</p>
+          </div>
+        </details>
+      </div>
+      <div class="method-note">
+        <h3>Limites de cette page</h3>
+        <p>Distances calculées par la formule de Haversine, arrondies au mètre ; elles ne représentent ni un trajet piéton ni un temps de marche. La rue de Vergennes est exclue car ses tronçons OSM se contredisent. Sceaux est affiché comme repli payant : le tableau 2025 facture la première heure, tandis que les articles 3 et 12 de l’arrêté 2022 décrivent une première heure gratuite puis une redevance à partir de la deuxième heure. Les données ArcGIS de Versailles Grand Parc ne sont pas republiées : leur licence est « non spécifiée » et certains champs se contredisent. Les jours fériés 2026–2027 sont des fixtures vérifiées ; au-delà, le simulateur demande une vérification.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p><strong>Parking Versailles</strong> · Guide indépendant, non affilié à la Ville ou aux gestionnaires.</p>
+      <p>Informations consultées le 21 décembre 2026. <a href="#sources">Méthode et sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>

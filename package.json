@@ -1,0 +1,23 @@
+{
+  "name": "parkings-versailles-chantiers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Guide statique et sourcé du stationnement près de Versailles-Chantiers",
+  "scripts": {
+    "test": "python3 scripts/build_options.py --check && npm run test:sources && npm run test:rules && npm run test:browser && npm run test:layout",
+    "test:sources": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "test:rules": "node --test tests/test_rules.mjs",
+    "test:browser": "node tests/test_browser.mjs",
+    "test:layout": "node tests/audit_layout.mjs",
+    "build": "python3 scripts/build_options.py",
+    "serve": "python3 scripts/serve.py --port 8931"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
