@@ -136,6 +136,19 @@ try {
   await page.keyboard.press("Enter");
   check((await page.locator("#rule-result").innerText()).includes("Droits de stationnement généralement dus"), "Form submits by keyboard");
   await accessibilityScan(page, "result state");
+
+  const motionContext = await browser.newContext({ locale: "fr-FR", timezoneId: "Europe/Paris", viewport: { width: 1440, height: 900 } });
+  const motionPage = await motionContext.newPage();
+  await motionPage.goto(baseURL, { waitUntil: "networkidle" });
+  await motionPage.addStyleTag({ content: "#rule-result { animation-play-state: paused !important; animation-delay: -90ms !important; }" });
+  await motionPage.getByLabel("Date d’arrivée").fill("2026-12-22");
+  await motionPage.getByLabel("Heure d’arrivée").fill("10:00");
+  await motionPage.getByRole("button", { name: "Vérifier les règles" }).click();
+  const motionState = await motionPage.locator("#rule-result").evaluate((element) => element.getAnimations().map((animation) => ({ playState: animation.playState })));
+  check(motionState.length === 1 && motionState[0].playState === "paused", "Result transition is present for deterministic mid-animation contrast audit");
+  await accessibilityScan(motionPage, "mid-animation result state");
+  await motionContext.close();
+
   const externalLinksWithoutNotice = await page.locator('a[href^="https://"]').evaluateAll((links) => links.filter((link) => !`${link.textContent} ${link.getAttribute("aria-label") || ""}`.includes("site externe")).map((link) => link.href));
   check(externalLinksWithoutNotice.length === 0, `Every external link identifies its external destination${externalLinksWithoutNotice.length ? `: ${externalLinksWithoutNotice.join(", ")}` : ""}`);
 
@@ -215,6 +228,20 @@ try {
   check((await unavailablePage.locator("#form-error-title").innerText()) === "Information à vérifier :", "Calendar degradation is labelled as a warning rather than a validation error");
   check(await unavailablePage.evaluate(() => document.activeElement?.id === "rule-result"), "Calendar result receives focus after keyboard submission");
   await accessibilityScan(unavailablePage, "unavailable-calendar result state");
+
+  const unavailableMotionContext = await browser.newContext({ locale: "fr-FR", timezoneId: "Europe/Paris", viewport: { width: 375, height: 844 } });
+  const unavailableMotionPage = await unavailableMotionContext.newPage();
+  await unavailableMotionPage.route("**/data/holidays.json", (route) => route.fulfill({ status: 503, contentType: "text/plain", body: "unavailable" }));
+  await unavailableMotionPage.goto(baseURL, { waitUntil: "networkidle" });
+  await unavailableMotionPage.addStyleTag({ content: "#rule-result { animation-play-state: paused !important; animation-delay: -90ms !important; }" });
+  await unavailableMotionPage.getByLabel("Date d’arrivée").fill("2027-08-06");
+  await unavailableMotionPage.getByLabel("Heure d’arrivée").fill("10:00");
+  await unavailableMotionPage.getByRole("button", { name: "Vérifier les règles" }).click();
+  const unavailableMotionState = await unavailableMotionPage.locator("#rule-result").evaluate((element) => element.getAnimations().map((animation) => ({ playState: animation.playState })));
+  check(unavailableMotionState.length === 1 && unavailableMotionState[0].playState === "paused", "Unavailable-calendar transition is present for deterministic mid-animation contrast audit");
+  await accessibilityScan(unavailableMotionPage, "unavailable-calendar mid-animation result state");
+  await unavailableMotionContext.close();
+
   check(await unavailablePage.locator("#rule-result").getAttribute("data-period") === "exception-review", "Unavailable calendar returns exception-review rather than a paid/free conclusion");
   check(unavailableText.includes("Calendrier des jours fériés non vérifié") && unavailableText.includes("2027"), "Unavailable calendar identifies the unverified year");
   check(unavailableText.includes("août") && unavailableText.includes("article 13") && !unavailableText.includes("exceptions indépendantes du calendrier s’appliquent également : dimanche"), "Unavailable calendar detects August independently without inventing Sunday");

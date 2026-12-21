@@ -21,7 +21,7 @@
 - All actions are native links/buttons/inputs where possible; focus is visible with at least a 2 px outline and sufficient contrast.
 - Interactive target size is at least 44 × 44 CSS pixels on coarse-pointer/mobile layouts.
 - Meaningful status is conveyed by text and icon shape, not color alone.
-- Motion is limited to one subtle result-transition treatment and disabled under `prefers-reduced-motion: reduce`.
+- Motion is limited to one subtle result-transition treatment without opacity fading, so text contrast remains constant throughout the transition, and disabled under `prefers-reduced-motion: reduce`. A deterministic mid-animation axe scan covers the result state.
 - Layouts reflow at 375, 768, 1024, and 1440 px with `document.documentElement.scrollWidth <= window.innerWidth`.
 
 ## Sources and methodology
