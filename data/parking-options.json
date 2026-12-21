@@ -1,0 +1,327 @@
+{
+  "station": {
+    "name": "Gare de Versailles-Chantiers",
+    "lat": 48.7954702,
+    "lon": 2.1355157,
+    "source": "OpenStreetMap railway station node 3497428295"
+  },
+  "distanceMethod": "Haversine, rayon terrestre 6371008.8 m, arrondi au mètre le plus proche ; centre de la boîte englobante du way OSM (moyenne arithmétique des bornes, arrondi à 7 décimales)",
+  "checkedAt": "2026-12-21",
+  "reuseDecisions": [
+    {
+      "id": "versailles-municipal-order",
+      "scope": "Règles reformulées dans les options et le simulateur à partir des articles 3, 7, 10, 12 et 13 de l’arrêté municipal A 2022/1280 ; aucune reproduction intégrale du PDF.",
+      "basis": "Fondement éditorial documenté pour la reformulation d’informations publiques : CRPA L300-2 (documents des collectivités territoriales produits ou reçus dans leur mission de service public), L321-1 (principe de réutilisation) et L322-1 (sens non dénaturé, source et date de mise à jour). L321-2 exclut notamment les documents soumis à un droit de propriété intellectuelle de tiers et certaines missions industrielles ou commerciales ; son application à chaque contenu reste à vérifier. Ce n’est ni une Licence Ouverte accordée par la Ville ni un avis juridique externe.",
+      "decidedAt": "2026-12-21",
+      "decidedBy": "Rédaction du guide indépendant — décision éditoriale documentée, sans validation juridique externe.",
+      "source": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032255220"
+    },
+    {
+      "id": "versailles-tariff-pages",
+      "scope": "Faits strictement nécessaires sur Sceaux et Europe : plages horaires, caractère gratuit ou payant, montants datés et divergence documentaire ; reformulation sans copie de la mise en page, des textes éditoriaux ou des graphiques.",
+      "basis": "Fondement éditorial documenté pour les faits strictement nécessaires : CRPA L300-2, L321-1 et L322-1, avec source et date du tableau mentionnées et sans altération du sens. L321-2 exclut notamment les informations sur lesquelles des tiers détiennent des droits de propriété intellectuelle et certaines missions industrielles ou commerciales ; la qualification de chaque tarif et de ses éventuels contenus tiers reste à vérifier. Ce n’est ni une Licence Ouverte ni un avis juridique externe.",
+      "decidedAt": "2026-12-21",
+      "decidedBy": "Rédaction du guide indépendant — décision éditoriale documentée, sans validation juridique externe.",
+      "source": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032255216/2016-03-19"
+    },
+    {
+      "id": "openstreetmap",
+      "scope": "Nœud gare, ways, coordonnées, bornes et tags explicitement attribués dans les options et exclusions.",
+      "basis": "ODbL 1.0 ; © OpenStreetMap contributors.",
+      "decidedAt": "2026-12-21",
+      "decidedBy": "Licence publique vérifiée dans les sources.",
+      "source": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "french-holidays",
+      "scope": "Dates de métropole 2026–2027 dans data/holidays.json et tests/fixtures/holidays.json, générées par computus grégorien puis comparées à la référence Etalab et à Service-Public.",
+      "basis": "Jeu data.gouv.fr « Jours fériés en France » sous Licence Ouverte 2.0 (lov2), métadonnée de licence consultée le 21 décembre 2026 ; dates contrôlées contre l’API calendrier.api.gouv.fr et la page Service-Public F2405 consultée le 21 décembre 2026.",
+      "decidedAt": "2026-12-21",
+      "decidedBy": "Licence publique Etalab vérifiée dans les métadonnées data.gouv.fr ; contrôle des dates documenté.",
+      "source": "https://www.data.gouv.fr/api/1/datasets/jours-feries-en-france/"
+    },
+    {
+      "id": "underground-operator-excluded",
+      "scope": "Aucune adresse, coordonnée, heure d’ouverture, hauteur, grille tarifaire ou URL de fiche de l’exploitant souterrain recopiée dans les options, le HTML, les liens ou les tests du candidat. Seule une exclusion éditoriale générique est documentée.",
+      "basis": "Par prudence devant les CGU de l’exploitant consultées, qui restreignent reproduction et insertion de liens sans autorisation, l’option est exclue. Il s’agit d’une décision éditoriale de non-republication, pas d’une interprétation juridique définitive.",
+      "decidedAt": "2026-12-21",
+      "decidedBy": "Rédaction du guide indépendant — exclusion prudente documentée.",
+      "source": null
+    }
+  ],
+  "options": [
+    {
+      "id": "rue-noailles-673668471",
+      "name": "Rue de Noailles : tronçon avec places latérales",
+      "category": "time-rule",
+      "status": "official-dated",
+      "address": "Rue de Noailles, secteur Chantiers, 78000 Versailles : point OSM way 673668471",
+      "location": {
+        "lat": 48.797984,
+        "lon": 2.1345623,
+        "method": "osm-way-bbox-centre",
+        "bounds": {
+          "south": 48.7979405,
+          "north": 48.7980276,
+          "west": 2.1344449,
+          "east": 2.1346796
+        }
+      },
+      "distanceMeters": 288,
+      "distanceBasis": "À vol d’oiseau depuis le nœud gare OSM 3497428295 jusqu’au centre de la boîte englobante du tronçon OSM way 673668471 (moyenne des bornes, arrondi à 7 décimales) ; ce n’est pas une distance à pied, une entrée ou une place garantie.",
+      "summary": "Zone verte dans l’arrêté consulté : redevance généralement due 9h–12h30 et 14h–19h, hors dimanches, jours fériés et août, sous réserve des exceptions. OSM documente des places latérales sur ce tronçon ; autorisation et signalisation restent à vérifier.",
+      "freeCondition": "Hors dimanches, jours fériés et août, les périodes généralement hors redevance sont avant 9h, 12h30–14h et après 19h selon les articles 7 et 12, sous réserve des exceptions. Cela ne prouve ni une gratuité ni une autorisation de stationner sur ce tronçon.",
+      "paidCondition": "Zone verte : redevance normalement due 9h–12h30 et 14h–19h ; durée maximale de 8h30 selon l’article 10 de l’arrêté consulté.",
+      "limitations": [
+        "L’arrêté A 2022/1280 est ancien : l’autorisation de stationner et les panneaux actuels doivent être vérifiés sur place avant de se garer.",
+        "Le point est le centre de la boîte englobante du tronçon, pas une place précise, une entrée ni une disponibilité.",
+        "OSM indique parking:both=street_side sur ce tronçon ; la signalisation et les marquages au sol priment."
+      ],
+      "availability": "Disponibilité des emplacements inconnue ; aucune place n’est réservée ou garantie.",
+      "sources": [
+        {
+          "id": "versailles-reglement",
+          "reuseDecisionId": "versailles-municipal-order",
+          "publisher": "Ville de Versailles",
+          "title": "Arrêté municipal A 2022/1280 — réglementation du stationnement payant",
+          "url": "https://paiementenligne.versailles.fr/VER0038/Nouvelle%20r%C3%A8glementation%20du%20stationnement%20payant.pdf?version=20260707131008",
+          "documentDate": "Date d’effet : 1er juillet 2022",
+          "checkedAt": "2026-12-21",
+          "licence": "Contenu normatif reformulé selon reuseDecisions/versailles-municipal-order ; acte cité, PDF non reproduit intégralement.",
+          "supports": ["Rue de Noailles en zone verte (article 7)", "durée maximale (article 10)", "périodes et exceptions (articles 12–13)"]
+        },
+        {
+          "id": "osm-noailles-673668471",
+          "reuseDecisionId": "openstreetmap",
+          "publisher": "OpenStreetMap contributors",
+          "title": "Rue de Noailles : way 673668471",
+          "url": "https://www.openstreetmap.org/way/673668471",
+          "documentDate": "Donnée contributive sans millésime",
+          "checkedAt": "2026-12-21",
+          "licence": "ODbL 1.0 ; © OpenStreetMap contributors.",
+          "supports": ["localisation du tronçon et bornes de sa boîte englobante", "places latérales documentées", "coordonnées"]
+        }
+      ],
+      "checkedAt": "2026-12-21",
+      "route": {
+        "provider": "Google Maps",
+        "url": "https://www.google.com/maps/dir/?api=1&destination=48.797984%2C2.1345623"
+      },
+      "badge": "Selon l’horaire",
+      "accessType": "Voirie · zone verte · tronçon précis"
+    },
+    {
+      "id": "parking-sceaux",
+      "name": "Parking de l’avenue de Sceaux",
+      "category": "paid-fallback",
+      "status": "official-dated",
+      "address": "Avenue de Sceaux, 78000 Versailles",
+      "location": {
+        "lat": 48.7981815,
+        "lon": 2.1297065,
+        "method": "osm-way-bbox-centre",
+        "bounds": {
+          "south": 48.7967862,
+          "north": 48.7995767,
+          "west": 2.1280595,
+          "east": 2.1313536
+        }
+      },
+      "distanceMeters": 521,
+      "distanceBasis": "À vol d’oiseau depuis le nœud gare OSM 3497428295 jusqu’au centre de la boîte englobante de l’emprise de parking OSM way 19741899 (moyenne des bornes, arrondi à 7 décimales) ; ce n’est pas une distance à pied, une entrée ou une place garantie.",
+      "summary": "Repli payant : le tableau municipal daté du 1er janvier 2025 affiche 2,20 € pour la première heure, de 8h à 19h. La gratuité n’est pas confirmée en raison d’une divergence avec l’arrêté consulté.",
+      "freeCondition": null,
+      "paidCondition": "Première heure : 2,20 € ; deuxième heure : 2,60 € (total 4,80 €) ; troisième heure : 2,80 € (total 7,60 €), selon le tableau daté du 1er janvier 2025, à confirmer.",
+      "limitations": [
+        "Sources divergentes : l’article 3 de l’arrêté A 2022/1280 décrit une première heure gratuite puis une facturation au quart d’heure, tandis que le tableau daté du 1er janvier 2025 affiche 2,20 € dès la première heure ; ne pas présumer la gratuité.",
+        "Le tableau est daté de 2025 malgré un titre de page 2026 ; le tarif effectivement appliqué doit être confirmé auprès de la Ville ou du gestionnaire.",
+        "Le point est le centre de la boîte englobante de l’emprise OSM, pas une entrée, une place précise ou une disponibilité."
+      ],
+      "availability": "Disponibilité en temps réel inconnue ; consulter la signalisation et le gestionnaire.",
+      "sources": [
+        {
+          "id": "versailles-tarifs",
+          "reuseDecisionId": "versailles-tariff-pages",
+          "publisher": "Ville de Versailles",
+          "title": "Tarifs de stationnement de la Ville de Versailles",
+          "url": "https://www.versailles.fr/349/se-deplacer/stationnements-et-parkings/tarifs-de-stationnement.htm",
+          "documentDate": "Tableaux datés du 1er janvier 2025 ; page consultée en 2026",
+          "checkedAt": "2026-12-21",
+          "licence": "Faits strictement nécessaires reformulés selon reuseDecisions/versailles-tariff-pages ; aucune mise en page ou contenu graphique recopié.",
+          "supports": ["Sceaux : première heure à 2,20 € et plage 8h–19h", "montants cumulés des deuxième et troisième heures", "date du tableau", "divergence avec l’arrêté"]
+        },
+        {
+          "id": "versailles-reglement",
+          "reuseDecisionId": "versailles-municipal-order",
+          "publisher": "Ville de Versailles",
+          "title": "Arrêté municipal A 2022/1280 — réglementation du stationnement payant",
+          "url": "https://paiementenligne.versailles.fr/VER0038/Nouvelle%20r%C3%A8glementation%20du%20stationnement%20payant.pdf?version=20260707131008",
+          "documentDate": "Date d’effet : 1er juillet 2022",
+          "checkedAt": "2026-12-21",
+          "licence": "Contenu normatif reformulé selon reuseDecisions/versailles-municipal-order ; acte cité, PDF non reproduit intégralement.",
+          "supports": ["Sceaux : première heure gratuite puis quart d’heure (article 3)", "redevance à partir de la deuxième heure, 8h–19h (article 12)", "divergence avec le tableau tarifaire"]
+        },
+        {
+          "id": "osm-sceaux-19741899",
+          "reuseDecisionId": "openstreetmap",
+          "publisher": "OpenStreetMap contributors",
+          "title": "Parking de l’avenue de Sceaux : way 19741899",
+          "url": "https://www.openstreetmap.org/way/19741899",
+          "documentDate": "Donnée contributive sans millésime",
+          "checkedAt": "2026-12-21",
+          "licence": "ODbL 1.0 ; © OpenStreetMap contributors.",
+          "supports": ["nom", "coordonnées et bornes de l’emprise utilisées pour le calcul", "accès public", "stationnement payant"]
+        }
+      ],
+      "checkedAt": "2026-12-21",
+      "route": {
+        "provider": "Google Maps",
+        "url": "https://www.google.com/maps/dir/?api=1&destination=48.7981815%2C2.1297065"
+      },
+      "badge": "Payant · tarif à confirmer",
+      "accessType": "Parking aérien · repli"
+    },
+    {
+      "id": "rue-limoges-22696292",
+      "name": "Rue de Limoges : tronçon avec places d’un côté",
+      "category": "time-rule",
+      "status": "official-dated",
+      "address": "Rue de Limoges, secteur Chantiers, 78000 Versailles : point OSM way 22696292",
+      "location": {
+        "lat": 48.7999644,
+        "lon": 2.1322287,
+        "method": "osm-way-bbox-centre",
+        "bounds": {
+          "south": 48.799612,
+          "north": 48.8003168,
+          "west": 2.1320327,
+          "east": 2.1324246
+        }
+      },
+      "distanceMeters": 555,
+      "distanceBasis": "À vol d’oiseau depuis le nœud gare OSM 3497428295 jusqu’au centre de la boîte englobante du tronçon OSM way 22696292 (moyenne des bornes, arrondi à 7 décimales) ; ce n’est pas une distance à pied, une entrée ou une place garantie.",
+      "summary": "Zone verte dans l’arrêté consulté : mêmes périodes générales de redevance qu’à Noailles, sous réserve des exceptions. OSM documente des places sur un seul côté de ce tronçon ; autorisation et signalisation restent à vérifier.",
+      "freeCondition": "Hors dimanches, jours fériés et août, les périodes généralement hors redevance sont avant 9h, 12h30–14h et après 19h selon les articles 7 et 12, sous réserve des exceptions. Cela ne prouve ni une gratuité ni une autorisation de stationner sur ce tronçon.",
+      "paidCondition": "Zone verte : redevance normalement due 9h–12h30 et 14h–19h ; durée maximale de 8h30 selon l’article 10 de l’arrêté consulté.",
+      "limitations": [
+        "L’arrêté A 2022/1280 est ancien : l’autorisation de stationner et les panneaux actuels doivent être vérifiés sur place avant de se garer.",
+        "Le point est le centre de la boîte englobante du tronçon, pas une place précise, une entrée ni une disponibilité.",
+        "OSM indique parking:left=lane et parking:right=no (gauche/droite au sens du tracé OSM) ; vérifier le côté et les panneaux sur place."
+      ],
+      "availability": "Disponibilité des emplacements inconnue ; aucune place n’est réservée ou garantie.",
+      "sources": [
+        {
+          "id": "versailles-reglement",
+          "reuseDecisionId": "versailles-municipal-order",
+          "publisher": "Ville de Versailles",
+          "title": "Arrêté municipal A 2022/1280 — réglementation du stationnement payant",
+          "url": "https://paiementenligne.versailles.fr/VER0038/Nouvelle%20r%C3%A8glementation%20du%20stationnement%20payant.pdf?version=20260707131008",
+          "documentDate": "Date d’effet : 1er juillet 2022",
+          "checkedAt": "2026-12-21",
+          "licence": "Contenu normatif reformulé selon reuseDecisions/versailles-municipal-order ; acte cité, PDF non reproduit intégralement.",
+          "supports": ["Rue de Limoges en zone verte (article 7)", "durée maximale (article 10)", "périodes et exceptions (articles 12–13)"]
+        },
+        {
+          "id": "osm-limoges-22696292",
+          "reuseDecisionId": "openstreetmap",
+          "publisher": "OpenStreetMap contributors",
+          "title": "Rue de Limoges : way 22696292",
+          "url": "https://www.openstreetmap.org/way/22696292",
+          "documentDate": "Donnée contributive sans millésime",
+          "checkedAt": "2026-12-21",
+          "licence": "ODbL 1.0 ; © OpenStreetMap contributors.",
+          "supports": ["localisation du tronçon et bornes de sa boîte englobante", "places documentées sur un seul côté", "coordonnées"]
+        }
+      ],
+      "checkedAt": "2026-12-21",
+      "route": {
+        "provider": "Google Maps",
+        "url": "https://www.google.com/maps/dir/?api=1&destination=48.7999644%2C2.1322287"
+      },
+      "badge": "Selon l’horaire",
+      "accessType": "Voirie · zone verte · un côté documenté"
+    },
+    {
+      "id": "parking-europe",
+      "name": "Parking de l’avenue de l’Europe",
+      "category": "limited-free",
+      "status": "official-dated",
+      "address": "Avenue de l’Europe, 78000 Versailles",
+      "location": {
+        "lat": 48.8036754,
+        "lon": 2.1296382,
+        "method": "osm-way-bbox-centre",
+        "bounds": {
+          "south": 48.8031883,
+          "north": 48.8041625,
+          "west": 2.1289114,
+          "east": 2.130365
+        }
+      },
+      "distanceMeters": 1009,
+      "distanceBasis": "À vol d’oiseau depuis le nœud gare OSM 3497428295 jusqu’au centre de la boîte englobante de l’emprise de parking OSM way 19786795 (moyenne des bornes, arrondi à 7 décimales) ; ce n’est pas une distance à pied, une entrée ou une place garantie.",
+      "summary": "La Ville indique la première heure gratuite de 8h à 19h tous les jours. Le tableau tarifaire est daté du 1er janvier 2025 malgré un titre de page 2026 ; l’actualité doit être confirmée.",
+      "freeCondition": "Première heure gratuite, de 8h à 19h tous les jours, selon le tableau municipal daté du 1er janvier 2025 ; actualité à confirmer avant déplacement.",
+      "paidCondition": "Heures suivantes : 0,60 € le quart d’heure dans le tableau daté du 1er janvier 2025. Tarif à confirmer avant déplacement.",
+      "limitations": [
+        "Le tableau est daté du 1er janvier 2025 malgré un titre de page 2026 : la première heure gratuite et le tarif des heures suivantes doivent être confirmés avant déplacement.",
+        "Le point est le centre de la boîte englobante de l’emprise OSM, pas une entrée ni une place précise ; la signalisation et les restrictions temporaires priment."
+      ],
+      "availability": "Disponibilité en temps réel inconnue ; consulter la signalisation et les restrictions locales.",
+      "sources": [
+        {
+          "id": "versailles-tarifs",
+          "reuseDecisionId": "versailles-tariff-pages",
+          "publisher": "Ville de Versailles",
+          "title": "Tarifs de stationnement de la Ville de Versailles",
+          "url": "https://www.versailles.fr/349/se-deplacer/stationnements-et-parkings/tarifs-de-stationnement.htm",
+          "documentDate": "Tableaux datés du 1er janvier 2025 ; page consultée en 2026",
+          "checkedAt": "2026-12-21",
+          "licence": "Faits strictement nécessaires reformulés selon reuseDecisions/versailles-tariff-pages ; aucune mise en page ou contenu graphique recopié.",
+          "supports": ["Europe : première heure gratuite", "plage 8h–19h tous les jours", "0,60 € le quart d’heure suivant", "date du tableau"]
+        },
+        {
+          "id": "osm-europe-19786795",
+          "reuseDecisionId": "openstreetmap",
+          "publisher": "OpenStreetMap contributors",
+          "title": "Parking place de l’Europe : way 19786795",
+          "url": "https://www.openstreetmap.org/way/19786795",
+          "documentDate": "Donnée contributive sans millésime",
+          "checkedAt": "2026-12-21",
+          "licence": "ODbL 1.0 ; © OpenStreetMap contributors.",
+          "supports": ["nom", "coordonnées et bornes de l’emprise utilisées pour le calcul", "accès public"]
+        }
+      ],
+      "checkedAt": "2026-12-21",
+      "route": {
+        "provider": "Google Maps",
+        "url": "https://www.google.com/maps/dir/?api=1&destination=48.8036754%2C2.1296382"
+      },
+      "badge": "1re heure gratuite selon tableau 2025",
+      "accessType": "Parking aérien"
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "rue-vergennes",
+      "reason": "La rue est en zone verte dans l’arrêté, mais plusieurs tronçons OSM proches indiquent parking:both=no tandis que d’autres indiquent une place latérale. Aucune recommandation de rue entière n’est publiée.",
+      "sources": [
+        "https://www.openstreetmap.org/way/19784150",
+        "https://www.openstreetmap.org/way/19784094",
+        "https://www.openstreetmap.org/way/1226229743"
+      ]
+    },
+    {
+      "id": "versailles-grand-parc-arcgis",
+      "reason": "Le jeu data.gouv.fr est marqué licence non spécifiée et les champs GRATUIT et Voies payantes coexistent sans règle de lecture validée ; ses géométries ne sont pas republiées.",
+      "sources": [
+        "https://www.data.gouv.fr/api/1/datasets/stationnement/"
+      ]
+    },
+    {
+      "id": "underground-operator-excluded",
+      "reason": "Option retirée par prudence : les conditions de réutilisation de l’exploitant ne permettent pas d’établir clairement la republication de ses coordonnées, tarifs et liens dans ce guide. Aucune donnée de l’exploitant n’est copiée dans le candidat, y compris dans les fixtures de test.",
+      "sources": []
+    }
+  ]
+}
